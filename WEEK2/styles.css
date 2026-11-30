@@ -1,3 +1,5 @@
+
+/* GENERAL SETTINGS */
 * {
     margin: 0;
     padding: 0;
@@ -6,13 +8,14 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f3f5ef;
-    color: #303b32;
+    background: linear-gradient(135deg, #fff0f6, #e6f2ff);
+    color: #45445c;
     line-height: 1.6;
 }
 
+/* HEADER */
 header {
-    background: #355c45;
+    background: linear-gradient(110deg, #e8a1c4, #8eb8e8);
     color: white;
     text-align: center;
     padding: 40px 20px;
@@ -24,34 +27,37 @@ header h1 {
 }
 
 header p {
-    color: #dce8dc;
+    color: #fff5fb;
 }
 
+/* MAIN CONTENT */
 main {
     max-width: 950px;
     margin: 40px auto;
     padding: 20px;
 }
 
+/* NOTICE SECTIONS */
 .notice-section {
     margin-bottom: 35px;
 }
 
 .notice-section h2 {
-    color: #355c45;
+    color: #9871a9;
     margin-bottom: 18px;
-    border-bottom: 2px solid #c8d8c8;
+    border-bottom: 2px solid #d9c5e9;
     padding-bottom: 8px;
 }
 
+/* NOTICE CARDS */
 .notice {
     background: white;
     padding: 22px;
     margin-bottom: 18px;
     border-radius: 10px;
-    border: 1px solid #e1e8df;
-    border-left: 5px solid #66876b;
-    box-shadow: 0 3px 10px #263b2b0c;
+    border: 1px solid #eaddec;
+    border-left: 5px solid #d99cbe;
+    box-shadow: 0 3px 10px rgba(110, 100, 150, 0.08);
     transition: 0.2s;
 }
 
@@ -60,22 +66,24 @@ main {
 }
 
 .notice h3 {
-    color: #355c45;
+    color: #8d70a8;
     margin-bottom: 8px;
 }
 
 .notice p {
-    color: #606960;
+    color: #666477;
 }
 
+/* FOOTER */
 footer {
-    background: #355c45;
+    background: linear-gradient(110deg, #e8a1c4, #8eb8e8);
     color: white;
     text-align: center;
     padding: 22px;
     margin-top: 40px;
 }
 
+/* MOBILE RESPONSIVENESS */
 @media (max-width: 650px) {
     main {
         padding: 15px;
