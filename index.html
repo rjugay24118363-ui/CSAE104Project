@@ -1,279 +1,263 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WEB PROGRAMMING</title>
+
+    <title>Web Programming | My Portfolio</title>
 
     <style>
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-        }
-
-        :root {
-            --background: linear-gradient(135deg, #dbeafe, #fce7f3);
-            --card-bg: #ffffff;
-            --text: #263354;
-            --secondary: #69758c;
-            --accent: #536dca;
-            --header-bg: linear-gradient(120deg, #667eea, #a78bfa, #f4a7c5);
-            --shadow: rgba(60, 70, 120, 0.12);
-        }
-
-        body.light-mode {
-            --background: linear-gradient(135deg, #dbeafe, #fce7f3);
-            --card-bg: #ffffff;
-            --text: #263354;
-            --secondary: #69758c;
-            --accent: #536dca;
-            --header-bg: linear-gradient(120deg, #667eea, #a78bfa, #f4a7c5);
-            --shadow: rgba(60, 70, 120, 0.12);
-        }
-
-        body.dark-mode {
-            --background: linear-gradient(135deg, #202b50, #382e62, #563d65);
-            --card-bg: #292e4b;
-            --text: #ffffff;
-            --secondary: #c2c7dc;
-            --accent: #c3b5f5;
-            --header-bg: linear-gradient(120deg, #354b91, #694b9c, #985d91);
-            --shadow: rgba(0, 0, 0, 0.2);
+            font-family: 'Segoe UI', sans-serif;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: var(--background);
-            background-attachment: fixed;
-            color: var(--text);
-            text-align: center;
             min-height: 100vh;
-            transition: 0.3s;
+            background: linear-gradient(135deg, #10101f, #191936, #25254b);
+            color: white;
+            display: flex;
+            flex-direction: column;
         }
 
+        /* HEADER */
         header {
-            background: var(--header-bg);
-            padding: 65px 20px;
-            color: white;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ffffff20;
         }
 
-        header h1 {
-            font-size: 36px;
-            letter-spacing: 3px;
-            margin-bottom: 12px;
-        }
-
-        header p {
-            color: white;
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #8b9cff;
             letter-spacing: 2px;
         }
 
-        .theme-toggle {
-            position: absolute;
-            top: 20px;
-            right: 25px;
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-            border: 1px solid white;
-            padding: 10px 16px;
-            border-radius: 20px;
-            cursor: pointer;
+        header span {
+            color: #aaa;
             font-size: 14px;
         }
 
-        .theme-toggle:hover {
-            background: rgba(255, 255, 255, 0.35);
-        }
-
+        /* MAIN CONTENT */
         main {
-            padding: 55px 20px;
-        }
-
-        main > h2 {
-            font-size: 27px;
-            color: var(--accent);
-        }
-
-        .subtitle {
-            color: var(--secondary);
-            margin-top: 12px;
-        }
-
-        .activities {
+            flex: 1;
             display: flex;
+            flex-direction: column;
             justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .tag {
+            color: #8b9cff;
+            border: 1px solid #8b9cff70;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: clamp(38px, 7vw, 65px);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        h1 span {
+            color: #8b9cff;
+        }
+
+        h2 {
+            font-size: 19px;
+            color: #b5b5d0;
+            font-weight: 400;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #9999b5;
+            max-width: 450px;
+            line-height: 1.7;
+            margin-bottom: 45px;
+        }
+
+        /* SUBMISSION CARDS */
+        .submissions {
+            display: flex;
             flex-wrap: wrap;
+            justify-content: center;
             gap: 25px;
-            margin: 40px auto;
-            max-width: 1100px;
+            width: 100%;
+            max-width: 1000px;
         }
 
         .card {
-            background: var(--card-bg);
-            padding: 35px 25px;
             width: 280px;
-            border-radius: 12px;
-            box-shadow: 0 5px 15px var(--shadow);
-            transition: 0.3s;
+            padding: 30px;
+            text-align: left;
+            background: #ffffff0b;
+            border: 1px solid #ffffff20;
+            border-radius: 18px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s ease;
         }
 
         .card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-10px);
+            border-color: #8b9cff;
+            background: #8b9cff15;
+            box-shadow: 0 10px 35px #8b9cff20;
         }
 
-        .card h2 {
-            color: var(--accent);
+        .number {
+            color: #8b9cff;
+            font-size: 13px;
+            letter-spacing: 2px;
             margin-bottom: 15px;
-            font-size: 24px;
+        }
+
+        .card h3 {
+            font-size: 25px;
+            margin-bottom: 10px;
         }
 
         .card p {
-            color: var(--secondary);
-            margin-bottom: 25px;
-            line-height: 1.5;
+            color: #aaaac0;
+            font-size: 14px;
+            line-height: 1.6;
         }
 
-        .card a {
-            display: inline-block;
-            background: linear-gradient(120deg, #667eea, #a78bfa);
-            color: white;
-            padding: 11px 28px;
-            text-decoration: none;
-            border-radius: 20px;
-            font-weight: bold;
-            transition: 0.3s;
+        .arrow {
+            display: block;
+            text-align: right;
+            color: #8b9cff;
+            font-size: 25px;
+            margin-top: 20px;
         }
 
-        .card a:hover {
-            opacity: 0.85;
-        }
-
+        /* FOOTER */
         footer {
-            margin-top: 40px;
-            padding: 25px;
-            background: var(--header-bg);
-            color: white;
+            text-align: center;
+            padding: 22px;
+            color: #77778f;
+            border-top: 1px solid #ffffff15;
+            font-size: 13px;
         }
 
-        footer span {
-            font-weight: bold;
-        }
-
+        /* MOBILE RESPONSIVENESS */
         @media (max-width: 600px) {
             header {
-                padding: 80px 15px 40px;
+                padding: 20px;
+                flex-direction: column;
+                gap: 10px;
             }
 
-            header h1 {
-                font-size: 27px;
+            main {
+                padding: 45px 20px;
             }
 
-            .theme-toggle {
-                top: 15px;
-                right: 15px;
+            .submissions {
+                flex-direction: column;
+                align-items: center;
             }
 
             .card {
-    background: var(--card-bg);
-    padding: 35px 25px;
-    width: 280px;
-    border-radius: 12px;
-    box-shadow: 0 5px 15px var(--shadow);
-    transition: 0.3s;
-}
+                width: 100%;
+                max-width: 350px;
+            }
+
+            footer {
+                padding: 18px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <button class="theme-toggle" id="themeToggle">
-        Dark Mode
-    </button>
-
+    <!-- HEADER -->
     <header>
-        <h1>WEB PROGRAMMING</h1>
-        <p>MY LEARNING JOURNEY</p>
+        <div class="logo">MY PORTFOLIO.</div>
+        <span>WEB PROGRAMMING</span>
     </header>
 
+    <!-- MAIN CONTENT -->
     <main>
-        <h2>My Weekly Activities</h2>
-        <p class="subtitle">Explore my activities and projects each week.</p>
 
-        <div class="activities">
+        <div class="tag">LEARN • CREATE • DEVELOP</div>
 
-            <div class="card">
-                <h2>WEEK 1</h2>
-                <p>My first web programming activity.</p>
-                <a href="WEEK1/index.html">View Activity</a>
-            </div>
+        <h1>Web <span>Programming</span></h1>
 
-            <div class="card">
-                <h2>WEEK 2</h2>
-                <p>My second web programming activity.</p>
-                <a href="WEEK2/index.html">View Activity</a>
-            </div>
+        <h2>My Learning Journey & Submissions</h2>
 
-            <div class="card">
-                <h2>WEEK 3</h2>
-                <p>My third web programming activity.</p>
-                <a href="WEEK3/index.html">View Activity</a>
-            </div>
+        <p class="description">
+            Welcome to my web programming portfolio.
+            Explore my activities, projects, and learning progress
+            throughout the course.
+        </p>
 
-            <div class="card">
-                <h2>WEEK 4</h2>
-                <p>My fourth web programming activity.</p>
-                <a href="WEEK4/index.html">View Activity</a>
-            </div>
+        <!-- SUBMISSIONS -->
+        <div class="submissions">
 
-            <div class="card">
-                <h2>WEEK 5</h2>
-                <p>My fifth web programming activity.</p>
-                <a href="WEEK5/index.html">View Activity</a>
-            </div>
+            <!-- WEEK 01 -->
+            <a href="week1" class="card">
+                <div class="number">01 / FIRST ACTIVITY</div>
+                <h3>Week 01</h3>
+                <p>
+                    Explore my first web programming activity
+                    and HTML exercises.
+                </p>
+                <span class="arrow">↗</span>
+            </a>
 
-            <div class="card">
-                <h2>WEEK 3 Project</h2>
-                <p>My midterm project.</p>
-                <a href="PROJECT/index.html">View.</a>
-            </div>
+            <!-- WEEK 02 -->
+            <a href="week2" class="card">
+                <div class="number">02 / SECOND ACTIVITY</div>
+                <h3>Week 02</h3>
+                <p>
+                    Discover my next activities and web
+                    development progress.
+                </p>
+                <span class="arrow">↗</span>
+            </a>
+
+            <!-- WEEK 03 -->
+            <a href="week3" class="card">
+                <div class="number">03 / THIRD ACTIVITY</div>
+                <h3>Week 03</h3>
+                <p>
+                    View my latest web programming activities
+                    and responsive web design exercises.
+                </p>
+                <span class="arrow">↗</span>
+            </a>
+            <!-- WEEK 04 -->
+            <a href="week4" class="card">
+                <div class="number">04 / FOURTH ACTIVITY</div>
+                <h3>Week 04</h3>
+                <p>
+                    Explore HTTP requests, status codes, JavaScript ES6,
+                    DOM manipulation, and interactive notice filtering.
+                </p>
+                <span class="arrow">↗</span>
+            </a>
 
         </div>
+
     </main>
 
+    <!-- FOOTER -->
     <footer>
-        <p>My Activities Website &copy; 2026</p>
-        <p>Designed with <span>GRADIENT COLORS</span></p>
+        © 2026 Web Programming | Student Portfolio
     </footer>
-
-    <script>
-        const themeToggle = document.getElementById("themeToggle");
-
-        // Load saved theme
-        let savedTheme = localStorage.getItem("theme");
-
-        if (savedTheme === "dark") {
-            document.body.classList.add("dark-mode");
-            themeToggle.textContent = "Light Mode";
-        }
-
-        // Switch between light and dark mode
-        themeToggle.addEventListener("click", function() {
-
-            document.body.classList.toggle("dark-mode");
-
-            if (document.body.classList.contains("dark-mode")) {
-                themeToggle.textContent = "Light Mode";
-                localStorage.setItem("theme", "dark");
-            } else {
-                themeToggle.textContent = "Dark Mode";
-                localStorage.setItem("theme", "light");
-            }
-
-        });
-    </script>
 
 </body>
 </html>
