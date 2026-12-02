@@ -14,12 +14,39 @@
             font-family: 'Segoe UI', sans-serif;
         }
 
+        /* THEME VARIABLES */
+        :root {
+            --bg: linear-gradient(135deg, #dbeafe, #fce7f3, #bfdbfe);
+            --text: #26345a;
+            --muted: #64748b;
+            --accent: #5579e8;
+            --accent-pink: #e879ad;
+            --card: rgba(255, 255, 255, 0.65);
+            --border: rgba(85, 121, 232, 0.2);
+            --hover: rgba(232, 121, 173, 0.13);
+            --footer: #64748b;
+        }
+
+        body.dark {
+            --bg: linear-gradient(135deg, #10101f, #191936, #302044);
+            --text: #ffffff;
+            --muted: #b5b5d0;
+            --accent: #8b9cff;
+            --accent-pink: #f39ac5;
+            --card: rgba(255, 255, 255, 0.06);
+            --border: rgba(255, 255, 255, 0.15);
+            --hover: rgba(232, 121, 173, 0.12);
+            --footer: #9999b5;
+        }
+
         body {
             min-height: 100vh;
-            background: linear-gradient(135deg, #10101f, #191936, #25254b);
-            color: white;
+            background: var(--bg);
+            background-attachment: fixed;
+            color: var(--text);
             display: flex;
             flex-direction: column;
+            transition: background 0.4s ease, color 0.4s ease;
         }
 
         /* HEADER */
@@ -28,19 +55,43 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #ffffff20;
+            border-bottom: 1px solid var(--border);
         }
 
         .logo {
             font-size: 22px;
             font-weight: bold;
-            color: #8b9cff;
+            color: var(--accent);
             letter-spacing: 2px;
         }
 
         header span {
-            color: #aaa;
+            color: var(--muted);
             font-size: 14px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* DARK / LIGHT MODE BUTTON */
+        .theme-toggle {
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            padding: 10px 17px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .theme-toggle:hover {
+            background: var(--hover);
+            transform: translateY(-2px);
         }
 
         /* MAIN CONTENT */
@@ -55,8 +106,8 @@
         }
 
         .tag {
-            color: #8b9cff;
-            border: 1px solid #8b9cff70;
+            color: var(--accent);
+            border: 1px solid var(--accent);
             padding: 8px 18px;
             border-radius: 30px;
             font-size: 12px;
@@ -71,18 +122,21 @@
         }
 
         h1 span {
-            color: #8b9cff;
+            background: linear-gradient(90deg, #5579e8, #e879ad);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
         h2 {
             font-size: 19px;
-            color: #b5b5d0;
+            color: var(--muted);
             font-weight: 400;
             margin-bottom: 15px;
         }
 
         .description {
-            color: #9999b5;
+            color: var(--muted);
             max-width: 450px;
             line-height: 1.7;
             margin-bottom: 45px;
@@ -102,23 +156,24 @@
             width: 280px;
             padding: 30px;
             text-align: left;
-            background: #ffffff0b;
-            border: 1px solid #ffffff20;
+            background: var(--card);
+            border: 1px solid var(--border);
             border-radius: 18px;
             text-decoration: none;
-            color: white;
+            color: var(--text);
+            backdrop-filter: blur(10px);
             transition: 0.3s ease;
         }
 
         .card:hover {
             transform: translateY(-10px);
-            border-color: #8b9cff;
-            background: #8b9cff15;
-            box-shadow: 0 10px 35px #8b9cff20;
+            border-color: var(--accent-pink);
+            background: var(--hover);
+            box-shadow: 0 10px 35px rgba(232, 121, 173, 0.18);
         }
 
         .number {
-            color: #8b9cff;
+            color: var(--accent);
             font-size: 13px;
             letter-spacing: 2px;
             margin-bottom: 15px;
@@ -130,7 +185,7 @@
         }
 
         .card p {
-            color: #aaaac0;
+            color: var(--muted);
             font-size: 14px;
             line-height: 1.6;
         }
@@ -138,7 +193,7 @@
         .arrow {
             display: block;
             text-align: right;
-            color: #8b9cff;
+            color: var(--accent-pink);
             font-size: 25px;
             margin-top: 20px;
         }
@@ -147,8 +202,8 @@
         footer {
             text-align: center;
             padding: 22px;
-            color: #77778f;
-            border-top: 1px solid #ffffff15;
+            color: var(--footer);
+            border-top: 1px solid var(--border);
             font-size: 13px;
         }
 
@@ -156,6 +211,11 @@
         @media (max-width: 600px) {
             header {
                 padding: 20px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header-right {
                 flex-direction: column;
                 gap: 10px;
             }
@@ -186,7 +246,15 @@
     <!-- HEADER -->
     <header>
         <div class="logo">MY PORTFOLIO.</div>
-        <span>WEB PROGRAMMING</span>
+
+        <div class="header-right">
+            <span>WEB PROGRAMMING</span>
+
+            <button class="theme-toggle" id="themeToggle"
+                aria-label="Switch color theme">
+                Dark Mode
+            </button>
+        </div>
     </header>
 
     <!-- MAIN CONTENT -->
@@ -208,45 +276,34 @@
         <div class="submissions">
 
             <!-- WEEK 01 -->
-            <a href="week1" class="card">
+            <a href="WEEK1/" class="card">
                 <div class="number">01 / FIRST ACTIVITY</div>
                 <h3>Week 01</h3>
-                <p>
-                    Explore my first web programming activity
-                    and HTML exercises.
-                </p>
+                <p>Explore my first web programming activity.</p>
                 <span class="arrow">↗</span>
             </a>
 
             <!-- WEEK 02 -->
-            <a href="week2" class="card">
+            <a href="WEEK2/" class="card">
                 <div class="number">02 / SECOND ACTIVITY</div>
                 <h3>Week 02</h3>
-                <p>
-                    Discover my next activities and web
-                    development progress.
-                </p>
+                <p>Explore my second web programming activity.</p>
                 <span class="arrow">↗</span>
             </a>
 
             <!-- WEEK 03 -->
-            <a href="week3" class="card">
+            <a href="WEEK3/" class="card">
                 <div class="number">03 / THIRD ACTIVITY</div>
                 <h3>Week 03</h3>
-                <p>
-                    View my latest web programming activities
-                    and responsive web design exercises.
-                </p>
+                <p>Explore my third web programming activity.</p>
                 <span class="arrow">↗</span>
             </a>
+
             <!-- WEEK 04 -->
-            <a href="week4" class="card">
+            <a href="WEEK4/" class="card">
                 <div class="number">04 / FOURTH ACTIVITY</div>
                 <h3>Week 04</h3>
-                <p>
-                    Explore HTTP requests, status codes, JavaScript ES6,
-                    DOM manipulation, and interactive notice filtering.
-                </p>
+                <p>Explore my fourth web programming activity.</p>
                 <span class="arrow">↗</span>
             </a>
 
@@ -258,6 +315,41 @@
     <footer>
         © 2026 Web Programming | Student Portfolio
     </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        const themeToggle = document.getElementById("themeToggle");
+
+        // Check the previously selected theme
+        const savedTheme = localStorage.getItem("portfolioTheme");
+
+        if (savedTheme === "dark") {
+            document.body.classList.add("dark");
+        }
+
+        // Update button text
+        function updateThemeButton() {
+            if (document.body.classList.contains("dark")) {
+                themeToggle.textContent = " Light Mode";
+            } else {
+                themeToggle.textContent = " Dark Mode";
+            }
+        }
+
+        updateThemeButton();
+
+        // Switch between dark and light mode
+        themeToggle.addEventListener("click", function() {
+            document.body.classList.toggle("dark");
+
+            const currentTheme =
+                document.body.classList.contains("dark") ? "dark" : "light";
+
+            localStorage.setItem("portfolioTheme", currentTheme);
+
+            updateThemeButton();
+        });
+    </script>
 
 </body>
 </html>
