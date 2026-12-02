@@ -1,81 +1,254 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Campus Notices</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Union Christian College Campus Notices Board">
+    <title>Union Christian College Campus Notices</title>
 </head>
 <body>
 
-  <header>
-    <h1>Campus Notices</h1>
-    <p>College of Computer Science | DMMMSU-SLUC</p>
-  </header>
+    <!-- HEADER AND NAVIGATION -->
+    <header>
+        <h1>Union Christian College</h1>
+        <p>Campus Notices Board</p>
 
-  <main>
+        <nav aria-label="Main navigation">
+            <ul>
+                <li><a href="#notices">Latest Notices</a></li>
+                <li><a href="#categories">Notice Categories</a></li>
+                <li><a href="#deadlines">Upcoming Deadlines</a></li>
+                <li><a href="#submit">Post a Notice</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <section class="notice-section">
-      <h2>Library Announcements</h2>
+    <!-- MAIN CONTENT -->
+    <main>
 
-      <article class="notice">
-        <h3>Library Hours Extended</h3>
-        <p>The library stays open until 9 PM during midterm week.</p>
-      </article>
+        <!-- LATEST NOTICES -->
+        <section id="notices">
+            <h2>Latest Campus Notices</h2>
 
-      <article class="notice">
-        <h3>New Books Available</h3>
-        <p>New computer science and programming books are now available in the library.</p>
-      </article>
-    </section>
+            <article class="notice">
+                <h3>Library Hours Extended</h3>
 
-    <section class="notice-section">
-      <h2>Classroom Announcements</h2>
+                <p>
+                    <time datetime="2026-10-12">12 October 2026</time>
+                    | <span>Academic</span>
+                </p>
 
-      <article class="notice">
-        <h3>Classroom Schedule</h3>
-        <p>Please check your updated class schedule for the upcoming semester.</p>
-      </article>
+                <img
+                    src="images/school-library.jpg"
+                    alt="Students studying inside the school library"
+                    width="600"
+                    height="400"
+                >
 
-      <article class="notice">
-        <h3>Computer Laboratory</h3>
-        <p>Students are reminded to keep the computer laboratory clean after every session.</p>
-      </article>
-    </section>
+                <p>
+                    The library stays open until 9 PM during midterm week.
+                    Students are encouraged to use the extended library hours
+                    for studying and completing their academic requirements.
+                </p>
 
-    <section class="notice-section">
-      <h2>Upcoming Activities</h2>
+                <p>
+                    <a href="#deadlines">View upcoming academic deadlines</a>
+                </p>
+            </article>
 
-      <article class="notice">
-        <h3>Programming Competition</h3>
-        <p>Join the upcoming programming competition. Registration is open until Monday.</p>
-      </article>
 
-      <article class="notice">
-        <h3>Campus Clean-Up Drive</h3>
-        <p>Students are invited to participate in the campus clean-up activity this Friday.</p>
-      </article>
-    </section>
 
-    <section class="notice-section">
-      <h2>Important Reminders</h2>
+            <article class="notice">
+                <h3>Campus Clean-Up Drive</h3>
 
-      <article class="notice">
-        <h3>Enrollment Reminder</h3>
-        <p>Complete your enrollment requirements before the deadline.</p>
-      </article>
+                <p>
+                    <time datetime="2026-11-28">28 November 2026</time>
+                    | <span>Event</span>
+                </p>
 
-      <article class="notice">
-        <h3>Student ID</h3>
-        <p>Always wear and bring your official student ID while inside the campus.</p>
-      </article>
-    </section>
+                <p>
+                    All students are invited to participate in the campus
+                    clean-up drive. Let us work together to keep our school clean.
+                </p>
+            </article>
 
-  </main>
+            <article class="notice">
+                <h3>Student Organization Registration</h3>
 
-  <footer>
-    <p>College of Computer Science, DMMMSU-SLUC</p>
-  </footer>
+                <p>
+                    <time datetime="2026-12-05">5 December 2026</time>
+                    | <span>General</span>
+                </p>
+
+                <p>
+                    Students who want to join an organization may register
+                    at the Student Affairs Office.
+                </p>
+            </article>
+            
+            
+
+        <!-- NOTICE CATEGORIES -->
+        <section id="categories">
+            <h2>Notice Categories</h2>
+
+            <ul>
+                <li>Academic Announcements</li>
+                <li>School Events</li>
+                <li>General Announcements</li>
+            </ul>
+        </section>
+
+        <!-- UPCOMING DEADLINES -->
+        <section id="deadlines">
+            <h2>Upcoming Deadlines</h2>
+
+            <table>
+                <caption>Upcoming Campus Deadlines</caption>
+
+                <thead>
+                    <tr>
+                        <th scope="col">Activity</th>
+                        <th scope="col">Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Enrolment Ends</td>
+                        <td>20 January 2027</td>
+                    </tr>
+
+                    <tr>
+                        <td>Programming Contest Registration</td>
+                        <td>25 January 2027</td>
+                    </tr>
+
+                    <tr>
+                        <td>Project Submission</td>
+                        <td>30 January 2027</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- POST A NOTICE FORM -->
+        <section id="submit">
+            <h2>Post a Notice</h2>
+
+            <p>
+                Complete the form below to submit a campus announcement.
+            </p>
+
+            <form action="#" method="post">
+
+                <fieldset>
+                    <legend>Notice Information</legend>
+
+                    <p>
+                        <label for="title">Notice Title:</label><br>
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            maxlength="100"
+                            required
+                        >
+                    </p>
+
+                    <p>
+                        <label for="category">Notice Category:</label><br>
+
+                        <select id="category" name="category" required>
+                            <option value="" disabled selected>
+                                Select a category
+                            </option>
+                            <option value="academic">Academic</option>
+                            <option value="event">Event</option>
+                            <option value="general">General</option>
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="date">Notice Date:</label><br>
+                        <input
+                            type="date"
+                            id="date"
+                            name="date"
+                            required
+                        >
+                    </p>
+
+                    <p>
+                        <label for="message">Notice Message:</label><br>
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="5"
+                            maxlength="1000"
+                            required
+                        ></textarea>
+                    </p>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Submitter Information</legend>
+
+                    <p>
+                        <label for="email">Your Email Address:</label><br>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            autocomplete="email"
+                            required
+                        >
+                    </p>
+                </fieldset>
+
+                <p>
+                    <button type="submit">Submit Notice</button>
+                    <button type="reset">Clear Form</button>
+                </p>
+
+            </form>
+        </section>
+
+        <!-- LEARNING RESOURCES -->
+        <section id="resources">
+            <h2>HTML Learning Resources</h2>
+
+            <ul>
+                <li>
+                    <a
+                        href="https://developer.mozilla.org/en-US/docs/Learn_web_development"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        MDN Web Development Guides
+                    </a>
+                </li>
+
+                <li>
+                    <a
+                        href="https://validator.w3.org/"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        W3C HTML Markup Validation Service
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>Union Christian College (UCC)</p>
+        <p>Campus Notices Board | CSAE 104 Web Programming</p>
+    </footer>
 
 </body>
 </html>

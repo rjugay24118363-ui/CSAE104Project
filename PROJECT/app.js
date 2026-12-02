@@ -9,7 +9,7 @@ window.addEventListener("load", function () {
 
         setTimeout(function () {
             splash.style.display = "none";
-        }, 500);
+        }, 400);
 
     }, 1000);
 

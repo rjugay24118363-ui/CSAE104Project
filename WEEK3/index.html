@@ -1,112 +1,231 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Campus Notices</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Union Christian College | Campus Notice</title>
+
+    <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
 
-  <header>
-    <h1>Campus Notices</h1>
-    <p>College of Computer Science | DMMMSU-SLUC</p>
-  </header>
+    <!-- HEADER WITH LOGO, SCHOOL NAME AND NAVIGATION -->
+    <header class="header">
 
-  <main>
+        <div class="logo">
+            <img
+                src="logo.png"
+                alt="Union Christian COLLEGE Logo"
+                class="campus-logo"
+            >
+            <h1>Union Christian College</h1>
+        </div>
+        
+        <p>Welcome to our school community!</p>
 
-    <section class="notice-section">
-      <h2>Library Announcements</h2>
+        <!-- NAVIGATION BAR -->
+        <nav class="navbar" aria-label="Main navigation">
+            <ul>
+                <li><a href="#">HOME</a></li>
+                <li><a href="#">ABOUT</a></li>
+                <li><a href="#">PROGRAM</a></li>
+                <li><a href="#">COMMUNITY</a></li>
+                <li><a href="#">ANNOUNCEMENT</a></li>
+                <li><a href="#">ENROLLMENT</a></li>
+                <li><a href="#">CONTACT US</a></li>
+                <li><a href="#">LOG IN</a></li>
+            </ul>
+        </nav>
 
-      <div class="notices">
-        <article class="notice">
-          <h3>Library Hours Extended</h3>
-          <p>The library stays open until 9 PM during midterm week.</p>
-        </article>
+    </header>
 
-        <article class="notice">
-          <h3>New Books Available</h3>
-          <p>New computer science and programming books are now available in the library.</p>
-        </article>
-      </div>
-    </section>
+    <!-- MAIN CONTENT -->
+    <main class="container">
 
-    <section class="notice-section">
-      <h2>Classroom Announcements</h2>
+        <!-- CAMPUS NOTICE -->
+        <section class="campus-notice">
 
-      <div class="notices">
-        <article class="notice">
-          <h3>Classroom Schedule</h3>
-          <p>Please check your updated class schedule for the upcoming semester.</p>
-        </article>
+            <h2>Union Christian College</h2>
 
-        <article class="notice">
-          <h3>Computer Laboratory</h3>
-          <p>Students are reminded to keep the computer laboratory clean after every session.</p>
-        </article>
-      </div>
-    </section>
+            <p class="section-description">
+                Welcome to UCC! Discover school activities, programs,
+                announcements, and important updates for our students,
+                parents, teachers, and community.
+            </p>
 
-    <section class="notice-section">
-      <h2>Upcoming Activities</h2>
+            <!-- NOTICE GRID -->
+            <div class="notices">
 
-      <div class="notices">
-        <article class="notice">
-          <h3>Programming Competition</h3>
-          <p>Join the upcoming programming competition. Registration is open until Monday.</p>
-        </article>
+                <!-- NOTICE 1 -->
+                <article class="notice">
+                    <img src="ucc.png" alt="UCC School Activities">
 
-        <article class="notice">
-          <h3>Campus Clean-Up Drive</h3>
-          <p>Students are invited to participate in the campus clean-up activity this Friday.</p>
-        </article>
-      </div>
-    </section>
+                    <div class="notice-info">
+                        <h3>School Activities</h3>
+                        <p>
+                            Explore the different activities and events
+                            organized by Union Christian College.
+                        </p>
+                    </div>
+                </article>
 
-    <section class="notice-section">
-      <h2>Important Reminders</h2>
+                <!-- NOTICE 2 -->
+                <article class="notice">
+                    <img src="usese.png" alt="UCC Student Development">
 
-      <div class="notices">
-        <article class="notice">
-          <h3>Enrollment Reminder</h3>
-          <p>Complete your enrollment requirements before the deadline.</p>
-        </article>
+                    <div class="notice-info">
+                        <h3>Student Development</h3>
+                        <p>
+                            We encourage students to develop their
+                            knowledge, skills, talents, and abilities.
+                        </p>
+                    </div>
+                </article>
 
-        <article class="notice">
-          <h3>Student ID</h3>
-          <p>Always wear and bring your official student ID while inside the campus.</p>
-        </article>
-      </div>
-    </section>
+                <!-- NOTICE 3 -->
+                <article class="notice">
+                    <img src="hihih.png" alt="UCC School Building">
 
-  </main>
+                    <div class="notice-info">
+                        <h3>School Community</h3>
+                        <p>
+                            Building a strong partnership among students,
+                            teachers, parents, and the community.
+                        </p>
+                    </div>
+                </article>
 
-  <aside>
-    <h2>Important Deadlines</h2>
+                <!-- NOTICE 4 -->
+                <article class="notice text-notice">
+                    <div class="notice-info">
+                        <h3>Academic Programs</h3>
+                        <p>
+                            Learn about the academic programs and learning
+                            opportunities offered by UCC.
+                        </p>
+                    </div>
+                </article>
 
-    <table>
-      <tr>
-        <th>Activity</th>
-        <th>Deadline</th>
-      </tr>
-      <tr>
-        <td>Enrollment</td>
-        <td>Monday</td>
-      </tr>
-      <tr>
-        <td>Registration</td>
-        <td>Friday</td>
-      </tr>
-      <tr>
-        <td>Projects</td>
-        <td>Next Week</td>
-      </tr>
-    </table>
-  </aside>
+                <!-- NOTICE 5 -->
+                <article class="notice text-notice">
+                    <div class="notice-info">
+                        <h3>Enrollment Information</h3>
+                        <p>
+                            Stay informed about enrollment schedules,
+                            requirements, and registration announcements.
+                        </p>
+                    </div>
+                </article>
 
-  <footer>
-    <p>College of Computer Science, DMMMSU-SLUC</p>
-  </footer>
+                <!-- NOTICE 6 -->
+                <article class="notice text-notice">
+                    <div class="notice-info">
+                        <h3>School Announcements</h3>
+                        <p>
+                            Check this section for important reminders
+                            and the latest school updates.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- CONTACT FORM -->
+        <section class="content">
+
+            <h2>Contact and Inquiries</h2>
+
+            <p class="form-description">
+                Have a question or concern? Send your message below.
+            </p>
+
+            <form action="#" method="post">
+
+                <label for="title">Subject:</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="Enter subject"
+                    required
+                >
+
+                <label for="message">Message:</label>
+
+                <textarea
+                    id="message"
+                    name="message"
+                    placeholder="Write your inquiry here..."
+                    required
+                ></textarea>
+
+                <button type="submit">Submit Inquiry</button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- DEADLINES SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2>Important School Dates</h2>
+
+        <div class="table-container">
+
+            <table>
+                <caption>School Schedule</caption>
+
+                <thead>
+                    <tr>
+                        <th>Activity</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>Enrollment</td>
+                        <td>To be announced</td>
+                    </tr>
+
+                    <tr>
+                        <td>School Activities</td>
+                        <td>To be announced</td>
+                    </tr>
+
+                    <tr>
+                        <td>Project Submission</td>
+                        <td>To be announced</td>
+                    </tr>
+
+                    <tr>
+                        <td>Examinations</td>
+                        <td>To be announced</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </aside>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <h2>Union Christian College</h2>
+
+        <p>UCC | All Rights Reserved</p>
+
+    </footer>
 
 </body>
 </html>
