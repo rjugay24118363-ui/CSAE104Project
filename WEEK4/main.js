@@ -9,13 +9,26 @@
 // 1. SPLASH SCREEN
 // ==========================================
 
-const splash = document.querySelector("#splash");
+// SPLASH SCREEN
+window.addEventListener("load", function () {
 
-window.addEventListener("load", () => {
-    setTimeout(() => {
-        splash?.classList.add("hide");
+    const splash = document.querySelector("#splash");
+
+    if (!splash) {
+        console.log("Splash screen not found!");
+        return;
+    }
+
+    setTimeout(function () {
+        splash.classList.add("hide");
         document.body.classList.remove("splash-active");
+
+        setTimeout(function () {
+            splash.style.display = "none";
+        }, 600);
+
     }, 2000);
+
 });
 
 
