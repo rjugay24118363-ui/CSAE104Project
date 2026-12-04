@@ -1,0 +1,21 @@
+{
+  "name": "csae104--project",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rjugay24118363-ui/CSAE104Project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/rjugay24118363-ui/CSAE104Project/issues"
+  },
+  "homepage": "https://github.com/rjugay24118363-ui/CSAE104Project#readme"
+}
